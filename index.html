@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0e0c09">
+<meta name="description" content="Скрипторий — писательская мастерская с ИИ-соавтором. Создавайте книги, пишите главы и развивайте истории.">
+<title>Скрипторий — писательская мастерская с ИИ</title>
+<link rel="icon" type="image/svg+xml" href="./icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Manrope:wght@300..800&family=Literata:ital,opsz,wght@0,7..72,300..700;1,7..72,300..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/enhancements.css">
+<link rel="stylesheet" href="css/mobile.css">
+<link rel="stylesheet" href="css/responsive-final.css">
+<link rel="stylesheet" href="css/worldbuilding.css">
+<link rel="stylesheet" href="css/backup-share.css">
+</head>
+<body>
+<div class="ambient" aria-hidden="true"><span class="glyph g1">А</span><span class="glyph g2">ъ</span><span class="glyph g3">✦</span></div>
+<div id="app"></div>
+<div class="modal-wrap" id="modalWrap"><div class="modal-card" id="modalCard"></div></div>
+<div id="toasts"></div>
+<input type="file" id="importFile" accept="application/json,.json" hidden>
+<script src="js/app.js"></script>
+<script src="js/worldbuilding.js"></script>
+<script src="js/backup-share.js"></script>
+<script src="js/library-tools.js"></script>
+<script src="js/writing-tools.js"></script>
+<script src="js/insights.js"></script>
+<script type="module" src="./js/capacitor-bridge.js"></script>
+</body>
+</html>
