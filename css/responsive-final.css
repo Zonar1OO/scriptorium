@@ -1,0 +1,152 @@
+/* Final responsive layout: preserve the chapter board, prevent squeezed controls. */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { min-height: 100%; }
+
+@media (max-width: 1100px) {
+  html, body, #app { height: 100%; min-height: 100%; overflow: hidden; }
+  .workspace { height: 100dvh; min-height: 0; overflow: hidden; }
+  .ws-main { flex: 1 1 auto; min-height: 0; min-width: 0; display: flex; flex-direction: row; overflow: hidden; }
+
+  /* Keep a real vertical chapter list on tablets. */
+  .chapters {
+    flex: 0 0 clamp(205px, 27vw, 260px) !important;
+    width: auto !important; min-width: 0 !important; height: auto !important;
+    max-height: none !important; min-height: 0; display: flex !important;
+    flex-direction: column !important; overflow: hidden;
+    border-right: 1px solid var(--line) !important; border-bottom: 0 !important;
+  }
+  .chapters-head { flex: 0 0 auto; padding: 13px 14px 9px !important; }
+  .chap-list {
+    display: flex !important; flex: 1 1 auto !important; flex-direction: column !important;
+    min-height: 0 !important; overflow-x: hidden !important; overflow-y: auto !important;
+    padding: 3px 9px 10px !important; gap: 5px;
+  }
+  .chap {
+    display: grid !important;
+    grid-template-columns: 25px minmax(0, 1fr) !important;
+    grid-template-rows: auto auto;
+    grid-template-areas: "num title" "num actions";
+    align-items: center; column-gap: 7px; row-gap: 2px;
+    width: 100%; min-width: 0; min-height: 62px; flex: 0 0 auto !important;
+    padding: 8px 7px 8px 9px !important;
+  }
+  .chap-num { grid-area: num; align-self: center; min-width: 0 !important; width: 25px; text-align: center; }
+  .chap-main { grid-area: title; min-width: 0 !important; width: 100%; }
+  .chap-title {
+    display: block; min-width: 0; max-width: 100%;
+    white-space: nowrap !important; overflow: hidden !important; text-overflow: ellipsis;
+    overflow-wrap: normal !important; word-break: normal !important;
+    font-size: 12.5px; line-height: 1.35;
+  }
+  .chap-sub { margin-top: 2px; font-size: 10px; white-space: nowrap; }
+  .chap-acts {
+    grid-area: actions; display: flex !important; visibility: visible;
+    margin: 0 !important; padding: 0; gap: 3px; justify-content: flex-start;
+  }
+  .chap-acts .ib { width: 26px !important; height: 25px !important; min-width: 26px; padding: 0; }
+  .chapters-foot { display: block !important; flex: 0 0 auto; padding: 8px !important; }
+  .chapters-foot .btn { min-height: 36px; }
+
+  .editor {
+    flex: 1 1 0 !important; width: auto !important; min-width: 0 !important;
+    min-height: 0 !important; overflow: auto; padding: 12px clamp(10px, 2vw, 22px) !important;
+    -webkit-overflow-scrolling: touch;
+  }
+  .paper { width: 100% !important; max-width: 900px; min-height: 100%; height: auto; margin: 0 auto; }
+  .paper-head { padding: 20px clamp(18px, 3vw, 32px) 7px !important; gap: 10px; }
+  .chapter-title { min-width: 0; font-size: clamp(22px, 3vw, 29px); }
+  #continueBtn { flex: 0 0 auto; white-space: nowrap; }
+  .chapter-body {
+    min-height: 55vh; padding: 14px clamp(18px, 3vw, 32px) 28px !important;
+    font-size: clamp(17px, 1.9vw, 19px); line-height: 1.85;
+  }
+  .paper-foot { padding: 10px clamp(18px, 3vw, 32px) !important; flex-wrap: wrap; }
+
+  /* Header becomes two tidy rows instead of squeezing the title and buttons. */
+  .ws-top {
+    display: grid !important;
+    grid-template-columns: 36px 32px minmax(0, 1fr);
+    grid-template-areas: "back cover identity" "actions actions actions";
+    align-items: center; gap: 5px 8px;
+    padding: max(7px, env(safe-area-inset-top)) 10px 8px !important;
+    min-width: 0; overflow: visible !important;
+  }
+  .ws-top > .ib:first-child { grid-area: back; width: 34px; height: 36px; }
+  .ws-covermini { grid-area: cover; width: 27px; height: 39px; }
+  .ws-id { grid-area: identity; width: 100%; max-width: none !important; min-width: 0; }
+  .ws-title { width: 100% !important; max-width: 100% !important; min-width: 0; font-size: clamp(14px, 1.8vw, 17px); }
+  .ws-sub { max-width: 100%; font-size: 10px; }
+  .writing-goal {
+    display: flex !important; width: auto !important; max-width: 100%;
+    margin: 2px 0 0 !important; padding: 0 !important;
+    border: 0 !important; border-radius: 0 !important; background: transparent !important;
+    gap: 6px; flex-wrap: nowrap !important; align-items: center;
+    font-size: 9px; line-height: 1.2;
+  }
+  .writing-goal > span:first-child { white-space: nowrap; }
+  .writing-goal input { width: 70px; min-width: 0; max-width: 70px; padding: 3px 5px; font-size: 10px; }
+  .writing-goal #goalProgress { width: auto !important; margin: 0 !important; white-space: nowrap; font-size: 9px; }
+  .ws-actions {
+    grid-area: actions; width: 100%; min-width: 0; margin: 0 !important;
+    display: flex; justify-content: flex-end; align-items: center; gap: 5px;
+    overflow-x: auto; overflow-y: hidden; scrollbar-width: none;
+    padding: 1px 0 2px; -webkit-overflow-scrolling: touch;
+  }
+  .ws-actions::-webkit-scrollbar { display: none; }
+  .ws-actions > *, .ws-actions .ib, .ws-actions .btn { flex: 0 0 auto; }
+  .ws-actions .ib { width: 35px; height: 36px; }
+  .ws-actions .btn { min-height: 36px; padding: 7px 10px; font-size: 11px; }
+  #writerTools { flex: 0 0 auto; display: flex; gap: 4px; }
+  #writerTools .extra-icon { min-width: 33px; height: 34px; padding: 0 7px; }
+
+  .chat, .chat.closed { display: none; position: fixed; z-index: 80; left: 8px; right: 8px; bottom: max(8px, env(safe-area-inset-bottom)); top: auto; width: auto; height: min(72dvh, 620px); max-height: calc(100dvh - 100px); border-radius: 16px; overflow: hidden; }
+  .chat:not(.closed) { display: flex; }
+}
+
+/* Compact tablets and large phones: keep the vertical chapter board above the page. */
+@media (max-width: 700px) {
+  .ws-main { flex-direction: column !important; }
+  .chapters {
+    flex: 0 0 auto !important; width: 100% !important; height: auto !important;
+    max-height: 176px !important; min-height: 0; border-right: 0 !important;
+    border-bottom: 1px solid var(--line) !important;
+  }
+  .chapters-head { padding: 5px 11px 3px !important; min-height: 31px; }
+  .chap-list { flex: 1 1 auto !important; min-height: 0; padding: 2px 8px 5px !important; }
+  .chap {
+    min-height: 49px; grid-template-columns: 24px minmax(0, 1fr) !important;
+    grid-template-rows: auto auto; padding: 5px 7px !important;
+  }
+  .chap-acts { gap: 2px; }
+  .chap-acts .ib { width: 25px !important; height: 24px !important; min-width: 25px; }
+  .chapters-foot { display: none !important; }
+  .editor { flex: 1 1 0 !important; min-height: 0 !important; padding: 7px 8px calc(8px + env(safe-area-inset-bottom)) !important; }
+  .paper { border-radius: 11px; }
+  .paper-head { align-items: center; flex-wrap: wrap; padding: 14px 16px 5px !important; }
+  .chapter-title { flex: 1 1 100%; font-size: 23px; }
+  #continueBtn { margin-left: auto; font-size: 11px; padding: 8px 10px; }
+  .chapter-body { min-height: 45vh; padding: 12px 16px 24px !important; font-size: 17px; line-height: 1.8; }
+  .paper-foot { padding: 9px 16px calc(10px + env(safe-area-inset-bottom)) !important; font-size: 10px; }
+  .ws-covermini { display: none; }
+  .ws-top { grid-template-columns: 34px minmax(0, 1fr); grid-template-areas: "back identity" "actions actions"; }
+  .ws-id { grid-column: 2; }
+  .ws-title { font-size: 14px; }
+  .ws-sub { font-size: 9px; }
+  .writing-goal { gap: 5px; }
+  .writing-goal input { width: 62px; max-width: 62px; }
+  .writing-goal #goalProgress { font-size: 8px; }
+  .ws-actions { justify-content: flex-start; }
+  .ws-actions .btn span { display: inline; }
+  .ws-actions .btn { padding: 7px 9px; }
+}
+
+@media (max-width: 380px) {
+  .ws-actions .btn span { display: none; }
+  .ws-actions .btn { padding: 7px 8px; }
+  .writing-goal > span:first-child { display: none; }
+  .chap-acts .ib { width: 23px !important; min-width: 23px; }
+  .chapter-body { font-size: 16px; }
+}
+
+/* Respect device safe areas and avoid browser zoom/overflow surprises. */
+button, input, textarea { touch-action: manipulation; }

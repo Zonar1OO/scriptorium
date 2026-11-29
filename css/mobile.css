@@ -1,0 +1,149 @@
+/* Mobile-first workspace corrections: phones and compact tablets */
+@media (max-width: 1100px) {
+  html, body { min-height: 100%; height: 100%; overflow: hidden; }
+  #app { height: 100dvh; min-height: 0; }
+  .workspace { height: 100dvh; min-height: 0; overflow: hidden; }
+  .ws-top {
+    gap: 7px; padding: max(7px, env(safe-area-inset-top)) 10px 8px;
+    flex-wrap: nowrap; min-height: 62px; overflow-x: auto; scrollbar-width: none;
+  }
+  .ws-top::-webkit-scrollbar { display: none; }
+  .ws-covermini { width: 27px; height: 39px; }
+  .ws-id { flex: 1 1 105px; min-width: 76px; max-width: 190px; }
+  .ws-title { width: 100%; max-width: 100%; min-width: 0; font-size: clamp(14px, 2vw, 17px); }
+  .ws-sub { font-size: 10px; max-width: 100%; }
+  .ws-actions { flex: 0 0 auto; margin-left: 0; gap: 5px; }
+  .ws-actions .btn, .ws-actions .ib { min-height: 38px; }
+  .ws-main { display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
+  .chapters {
+    flex: 0 0 auto; width: 100%; min-width: 0; max-height: 112px;
+    border-right: 0; border-bottom: 1px solid var(--line);
+    display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: 34px minmax(48px, auto);
+    padding: 5px 8px; gap: 2px 8px;
+  }
+  .chapters-head { grid-column: 1; grid-row: 1; padding: 0 5px; font-size: 10px; letter-spacing: 1.8px; }
+  .chapters-head .ib { width: 30px; height: 30px; }
+  .chap-list {
+    grid-column: 1 / -1; grid-row: 2; display: flex; flex-direction: row; align-items: stretch;
+    gap: 7px; overflow-x: auto; overflow-y: hidden; padding: 0 0 3px;
+    scrollbar-width: thin; min-width: 0;
+  }
+  .chap { flex: 0 0 180px; min-width: 150px; padding: 7px 9px; align-items: center; }
+  .chap-num { min-width: 18px; }
+  .chap-title { font-size: 12px; }
+  .chap-sub { font-size: 10px; }
+  .chap-acts { display: flex; }
+  .chapters-foot { display: none; }
+  .editor {
+    flex: 1 1 auto; width: 100%; min-height: 0; min-width: 0;
+    overflow: auto; padding: 10px clamp(8px, 2vw, 18px) calc(12px + env(safe-area-inset-bottom));
+    display: flex; -webkit-overflow-scrolling: touch;
+  }
+  .paper {
+    width: 100%; max-width: 900px; min-height: 100%; height: auto; margin: 0 auto;
+    border-radius: 12px; box-shadow: 0 10px 28px rgba(0,0,0,.28);
+  }
+  .paper-head { padding: 18px clamp(14px, 3vw, 28px) 7px; gap: 9px; align-items: flex-start; }
+  .chapter-title { min-width: 0; font-size: clamp(21px, 4vw, 28px); }
+  #continueBtn { flex: 0 0 auto; white-space: nowrap; font-size: 11px; padding: 8px 10px; }
+  .chapter-body {
+    width: 100%; min-height: 48vh; padding: 12px clamp(14px, 3vw, 28px) 24px;
+    font-size: clamp(16px, 2.2vw, 18px); line-height: 1.85;
+  }
+  .paper-foot { padding: 10px clamp(14px, 3vw, 28px) calc(12px + env(safe-area-inset-bottom)); gap: 8px; flex-wrap: wrap; font-size: 10px; }
+  .writing-goal { width: 100%; margin: 0 auto 9px; }
+  /* The AI assistant becomes a bottom sheet, never a third squeezed column. */
+  .chat, .chat.closed {
+    display: none; position: fixed; z-index: 80; left: 8px; right: 8px; bottom: max(8px, env(safe-area-inset-bottom));
+    top: auto; width: auto; height: min(72dvh, 620px); max-height: calc(100dvh - 90px);
+    border: 1px solid var(--line2); border-radius: 16px; overflow: hidden;
+    box-shadow: 0 18px 70px rgba(0,0,0,.72); background: #121009;
+  }
+  .chat:not(.closed) { display: flex; }
+  .chat-inner { width: 100%; min-width: 0; height: 100%; }
+  .chat-head { padding: 10px 12px; }
+  .chat-log { min-height: 0; }
+  .chat-compose { padding: 9px; padding-bottom: max(9px, env(safe-area-inset-bottom)); }
+  .chat-compose textarea { max-height: 110px; }
+  #toasts { left: 10px; right: 10px; bottom: calc(10px + env(safe-area-inset-bottom)); }
+  .toast { max-width: none; }
+  .focus-mode .editor { padding: 8px; }
+}
+
+@media (max-width: 600px) {
+  .ws-top { min-height: 56px; gap: 5px; padding-left: 7px; padding-right: 7px; }
+  .ws-top > .ib { width: 34px; height: 36px; flex: 0 0 34px; }
+  .ws-covermini { display: none; }
+  .ws-id { flex: 1 1 82px; max-width: 125px; }
+  .ws-sub { max-width: 120px; }
+  .ws-actions { gap: 4px; }
+  .ws-actions .btn { padding: 7px 8px; font-size: 11px; }
+  .ws-actions .btn span { display: none; }
+  .ws-actions .ib { width: 34px; height: 36px; }
+  .chapters { max-height: 104px; grid-template-rows: 30px 54px; }
+  .chap { flex-basis: 155px; min-width: 135px; }
+  .paper-head { flex-wrap: wrap; }
+  .chapter-title { flex: 1 1 100%; }
+  #continueBtn { margin-left: auto; }
+  .chapter-body { min-height: 52vh; }
+  .paper-foot { align-items: flex-start; }
+  .paper-foot > * { max-width: 100%; }
+  .modal-wrap { padding: 8px; }
+  .modal-card { max-height: calc(100dvh - 16px); border-radius: 13px; }
+  .modal-head { padding: 14px 15px; }
+  .modal-body { padding: 8px 15px 16px; }
+  .modal-foot { padding: 12px 15px; }
+}
+
+@media (max-width: 380px) {
+  .ws-title { font-size: 13px; }
+  .ws-actions .ib { width: 31px; }
+  .ws-actions .btn { padding-left: 6px; padding-right: 6px; }
+  .chap { flex-basis: 140px; }
+}
+
+/* v2: restore the chapter board and keep the word goal in the book header */
+@media (max-width: 1100px) {
+  .ws-main { display: flex; flex-direction: row; }
+  .chapters {
+    flex: 0 0 clamp(190px, 24vw, 250px);
+    width: auto; min-width: 0; max-height: none; height: 100%;
+    border-right: 1px solid var(--line); border-bottom: 0;
+    display: flex; flex-direction: column; padding: 0;
+  }
+  .chapters-head { padding: 15px 14px 10px; font-size: 11px; }
+  .chap-list {
+    display: block; flex: 1 1 auto; min-height: 0; overflow-x: hidden; overflow-y: auto;
+    padding: 2px 10px 12px;
+  }
+  .chap { display: flex; width: 100%; min-width: 0; flex: none; align-items: center; padding: 10px 9px; }
+  .chapters-foot { display: block; }
+  .writing-goal {
+    width: auto; max-width: 100%; margin: 3px 0 0; padding: 0;
+    border: 0; border-radius: 0; background: transparent;
+    display: flex; align-items: center; gap: 6px; font-size: 9px; line-height: 1.2;
+  }
+  .writing-goal > span:first-child { white-space: nowrap; }
+  .writing-goal input { width: 76px; max-width: 76px; min-width: 0; padding: 3px 5px; font-size: 10px; }
+  .writing-goal #goalProgress { margin-left: 0; white-space: nowrap; font-size: 9px; }
+  .editor { min-width: 0; flex: 1 1 0; }
+}
+@media (max-width: 700px) {
+  /* Narrow phones: chapter board stays vertical, above the writing page. */
+  .ws-main { flex-direction: column; }
+  .chapters {
+    flex: 0 0 auto; width: 100%; height: auto; max-height: 168px;
+    border-right: 0; border-bottom: 1px solid var(--line);
+  }
+  .chapters-head { padding: 5px 10px 3px; }
+  .chap-list { display: block; flex: 1 1 auto; overflow-y: auto; overflow-x: hidden; padding: 0 8px 5px; }
+  .chap { width: 100%; padding: 5px 8px; min-height: 42px; }
+  .chap-acts { gap: 2px; }
+  .chap-acts .ib { width: 29px; height: 29px; }
+  .chapters-foot { display: none; }
+  .editor { flex: 1 1 0; min-height: 0; padding: 7px 8px calc(8px + env(safe-area-inset-bottom)); }
+  .ws-id { flex: 1 1 110px; max-width: none; }
+  .ws-sub { font-size: 9px; }
+  .writing-goal { flex-wrap: nowrap; gap: 5px; }
+  .writing-goal #goalProgress { width: auto; margin: 0; }
+}
