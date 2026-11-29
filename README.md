@@ -2,7 +2,7 @@
 
 Локальное приложение для написания книг с ИИ-соавтором. В проект включены библиотека книг, главы, редактор, чат с ИИ, инструменты письма, аналитика и отдельная база мира/сюжета.
 
-## Что добавлено в этой сборке
+## Что в этой сборке
 
 - Подключена база мира и сюжета: персонажи, локации, фракции, сюжетные линии, события, отношения и карточки сцен.
 - Сведения из базы мира автоматически добавляются в системный контекст запросов ИИ для выбранной книги.
@@ -11,61 +11,6 @@
 - Автоматическое резервное копирование можно включить/отключить в настройках. В Android файл обновляется в `Documents/scriptorium/файлы/skriptorium-autosave.json` после включения переключателя в настройках.
 - Для браузера предусмотрен выбор каталога Documents через File System Access API. Браузер должен поддерживать эту возможность и выдать разрешение на запись.
 - Capacitor 8, Vite, Android build workflow для GitHub Actions, артефакты APK/AAB.
-
-## Запуск в браузере
-
-Требуется Node.js 22. В корне проекта:
-
-```bash
-npm install
-npm run build:web
-```
-
-Содержимое каталога `www/` — готовые веб-ресурсы.
-
-## Сборка Android локально
-
-Установите Android Studio, Android SDK, JDK 21 и Node.js 22.
-
-```bash
-npm install
-npm run build:web
-npx cap add android
-npx cap sync android
-npx cap open android
-```
-
-Для debug APK:
-
-```bash
-cd android
-./gradlew assembleDebug
-```
-
-Файл появится в `android/app/build/outputs/apk/debug/`.
-
-## GitHub Actions
-
-Workflow `.github/workflows/android.yml` запускается при push в `main`/`master`, по тегу `v*` или вручную через Actions → Android APK and AAB.
-
-- Без секретов подписи создаётся debug APK.
-- Для подписанного release APK и AAB добавьте в GitHub → Settings → Secrets and variables → Actions секреты:
-  - `ANDROID_KEYSTORE_BASE64` — base64 содержимое release keystore (`base64 -w 0 release.jks` на Linux; на macOS `base64 < release.jks | tr -d '\n'`).
-  - `ANDROID_KEYSTORE_PASSWORD` — пароль хранилища.
-  - `ANDROID_KEY_ALIAS` — alias ключа.
-  - `ANDROID_KEY_PASSWORD` — пароль ключа.
-
-Не коммитьте keystore, пароли или API-ключи в репозиторий. Храните резервную копию keystore офлайн. Потеря ключа подписи может сделать невозможным выпуск обновлений с прежней подписью.
-
-После успешного workflow скачайте артефакт `skriptorium-rustore-release` (подписанные APK и AAB). Артефакты workflow — не публикация: загрузка в RuStore Console и прохождение модерации выполняются владельцем приложения.
-
-## Важные параметры перед публикацией
-
-- Сейчас в `capacitor.config.json` задан package ID `ru.scriptorium.writer`. Проверьте его уникальность в RuStore Console и окончательно зафиксируйте ДО первой публикации. После публикации менять package ID нельзя для обновления приложения.
-- Перед каждой новой версией увеличивайте `versionCode` и `versionName` в сгенерированном `android/app/build.gradle` (или настройте это в вашем release-процессе).
-- Для обновлений используйте тот же keystore и ту же подпись.
-- API-ключ ИИ хранится локально на устройстве пользователя. Не добавляйте секретный ключ разработчика в приложение.
-- Приложение не предоставляет облачную синхронизацию: резервная копия — локальный файл, которым пользователь может поделиться/перенести его вручную.
 
 ## Приватность и данные
 
