@@ -1,4 +1,3 @@
-/* Final responsive layout: preserve the chapter board, prevent squeezed controls. */
 *, *::before, *::after { box-sizing: border-box; }
 html, body { min-height: 100%; }
 
@@ -7,7 +6,6 @@ html, body { min-height: 100%; }
   .workspace { height: 100dvh; min-height: 0; overflow: hidden; }
   .ws-main { flex: 1 1 auto; min-height: 0; min-width: 0; display: flex; flex-direction: row; overflow: hidden; }
 
-  /* Keep a real vertical chapter list on tablets. */
   .chapters {
     flex: 0 0 clamp(205px, 27vw, 260px) !important;
     width: auto !important; min-width: 0 !important; height: auto !important;
@@ -62,7 +60,6 @@ html, body { min-height: 100%; }
   }
   .paper-foot { padding: 10px clamp(18px, 3vw, 32px) !important; flex-wrap: wrap; }
 
-  /* Header becomes two tidy rows instead of squeezing the title and buttons. */
   .ws-top {
     display: grid !important;
     grid-template-columns: 36px 32px minmax(0, 1fr);
@@ -103,7 +100,6 @@ html, body { min-height: 100%; }
   .chat:not(.closed) { display: flex; }
 }
 
-/* Compact tablets and large phones: keep the vertical chapter board above the page. */
 @media (max-width: 700px) {
   .ws-main { flex-direction: column !important; }
   .chapters {
@@ -148,5 +144,4 @@ html, body { min-height: 100%; }
   .chapter-body { font-size: 16px; }
 }
 
-/* Respect device safe areas and avoid browser zoom/overflow surprises. */
 button, input, textarea { touch-action: manipulation; }
